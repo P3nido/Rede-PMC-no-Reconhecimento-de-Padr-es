@@ -1,35 +1,47 @@
 # Rede PMC no Reconhecimento de Padrões
 
-Este repositório contém a implementação de uma **Rede Neural Artificial do tipo Perceptron Multicamadas (PMC)** — também conhecida como *Multilayer Perceptron (MLP)* — aplicada a problemas de **Reconhecimento de Padrões**. O projeto abrange desde o treinamento do modelo com conjuntos de dados específicos até a etapa de validação e extração de métricas de desempenho.
+Rede neural **Perceptron Multicamadas (PMC / MLP)** implementada em Python com NumPy, sem frameworks de aprendizado de máquina. Ela classifica amostras de um produto em um de três tipos de conservante (A, B ou C), com base em 4 atributos medidos.
 
-## 📂 Estrutura do Projeto
+Trabalho prático da disciplina de **Redes Neurais** (Engenharia da Computação, UEMG).
 
-Abaixo está a descrição dos principais arquivos e diretórios que compõem este repositório:
+## O que o projeto faz
 
-- **`main.py`**: Script principal em Python que contém a lógica de execução. Responsável por carregar os dados, treinar a rede PMC, realizar predições e gerar os resultados.
-- **`requirements.txt`**: Lista de dependências e bibliotecas Python (como NumPy, Pandas, Matplotlib, Scikit-Learn, etc.) necessárias para rodar a aplicação.
-- **`graphics/`**: Diretório destinado ao armazenamento das visualizações e gráficos gerados (ex: curvas de aprendizado, dispersão dos dados, fronteiras de decisão).
+- Treina uma rede com **4 entradas, 15 neurônios na camada oculta e 3 saídas** (uma por classe), com 130 amostras de treinamento.
+- Valida em 18 amostras que a rede não viu.
+- Faz validação cruzada com 5 redes (80% treino, 20% teste).
+- Gera curvas de erro (EQM), matrizes de confusão e as planilhas de métricas do trabalho.
 
-### 🗂️ Dados Utilizados
-- `PP04_dados_treinamento.txt` / `.xls`: Conjunto de dados utilizado para a fase de **treinamento** da rede neural.
-- `PP04_dados_validacao.txt` / `.xls`: Conjunto de dados não vistos pela rede, utilizado para a fase de **validação e teste**.
+| Entrada | Atributo |
+|---|---|
+| x1 | Teor de água |
+| x2 | Grau de acidez |
+| x3 | Temperatura |
+| x4 | Tensão superficial |
 
-### 📊 Métricas e Resultados
-- `Etapa5_metricas.xlsx`: Planilha consolidada com os resultados detalhados e as métricas de desempenho do modelo após as baterias de testes.
-- `Tabela1_validacao.xlsx`: Tabela focada na análise da etapa de validação.
+## Tecnologias
 
-### 📚 Documentação Base
-- `4_PMC.pdf`, `5_PMC-Aplicacoes.pdf`, `PP04_PMC-reconhecimento.pdf`: Guias, materiais teóricos e especificações das práticas/projetos originais, detalhando o funcionamento das Redes PMC e sua aplicação em padrões.
+Python · NumPy · Matplotlib · openpyxl
 
----
+## Como rodar
 
-## 🚀 Como Executar
+Requisito: Python 3.
 
-### Pré-requisitos
-Certifique-se de ter o [Python 3.x](https://www.python.org/downloads/) instalado na sua máquina. É altamente recomendável a utilização de um ambiente virtual (como `venv` ou `conda`) para evitar conflitos de versões.
+```bash
+git clone https://github.com/P3nido/Rede-PMC-no-Reconhecimento-de-Padr-es.git
+cd Rede-PMC-no-Reconhecimento-de-Padr-es
+python -m venv .venv
+.venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
 
-### Passos para a execução
+Os gráficos são salvos em `graphics/` e as planilhas `Etapa5_metricas.xlsx` e `Tabela1_validacao.xlsx`, na raiz.
 
-1. **Clone este repositório:**
-   ```bash
-   git clone [https://github.com/P3nido/Rede-PMC-no-Reconhecimento-de-Padr-es.git](https://github.com/P3nido/Rede-PMC-no-Reconhecimento-de-Padr-es.git)
+## Arquivos
+
+| Arquivo | Conteúdo |
+|---|---|
+| `main.py` | Rede, treinamento, validação e geração dos resultados |
+| `PP04_dados_*.txt` / `.xls` | Dados de treinamento e validação |
+| `graphics/` | Gráficos gerados |
+| `PP04_PMC-reconhecimento.pdf` | Enunciado do trabalho |
